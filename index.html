@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMIT LIJO's Journal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --text: #1f2421;
+      --muted: #5c635e;
+      --accent: #2c5e4f;
+      --accent-hover: #21483c;
+      --border: #e5e3dc;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      padding: 48px 0 32px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* Carousel */
+    .carousel-section {
+      margin-bottom: 56px;
+    }
+
+    .carousel-wrapper {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #141715;
+      box-shadow: var(--shadow);
+      aspect-ratio: 16 / 8.5;
+      max-height: 500px;
+      width: 100%;
+    }
+
+    .carousel-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+      cursor: zoom-in;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .carousel-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 40px 24px 18px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .carousel-caption .folder-tag {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(6px);
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    .carousel-caption .file-title {
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.85);
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 1.25rem;
+      color: var(--text);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+      transition: background 0.2s, transform 0.2s;
+      z-index: 2;
+    }
+
+    .carousel-btn:hover {
+      background: #fff;
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .carousel-btn.prev { left: 16px; }
+    .carousel-btn.next { right: 16px; }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: none;
+      background: #cfcdc5;
+      cursor: pointer;
+      transition: all 0.25s;
+      padding: 0;
+    }
+
+    .carousel-dot.active {
+      background: var(--accent);
+      width: 24px;
+      border-radius: 999px;
+    }
+
+    .carousel-status {
+      height: 100%;
+      display: grid;
+      place-items: center;
+      color: #d6d6d6;
+      padding: 24px;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    /* Posts Section */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 24px;
+      margin-bottom: 64px;
+    }
+
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .post-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .post-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .post-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .post-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .category-badge {
+      background: #e9f1ee;
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.02em;
+    }
+
+    .post-body h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .post-body p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .post-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px dashed #cbc8be;
+      border-radius: var(--radius);
+      padding: 36px 24px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty-state code {
+      background: #f0eee8;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    /* Quote Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: #f2f0ea;
+      padding: 56px 0 40px;
+    }
+
+    .quote-card {
+      max-width: 780px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .quote-card blockquote {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+      line-height: 1.75;
+      color: var(--text);
+      margin-bottom: 24px;
+    }
+
+    .quote-author {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .quote-author img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #fff;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .copyright {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 40px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 18, 16, 0.92);
+      display: none;
+      place-items: center;
+      z-index: 1000;
+      padding: 24px;
+    }
+
+    .lightbox.open {
+      display: grid;
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 86vh;
+      border-radius: 10px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="container">
+    <h1>AMIT LIJO's Journal</h1>
+    <p>Thoughts, software projects, photography, and notes collected along the way.</p>
+  </header>
+
+  <main class="container">
+    <!-- Top Photo Carousel -->
+    <section class="carousel-section" aria-label="Photo gallery carousel">
+      <div class="carousel-wrapper" id="carouselWrapper">
+        <div class="carousel-status" id="carouselStatus">Loading photos from spreadsheet…</div>
+        <div class="carousel-track" id="carouselTrack"></div>
+        <button class="carousel-btn prev" id="prevBtn" aria-label="Previous photo" hidden>&#10094;</button>
+        <button class="carousel-btn next" id="nextBtn" aria-label="Next photo" hidden>&#10095;</button>
+      </div>
+      <div class="carousel-dots" id="carouselDots"></div>
+    </section>
+
+    <!-- Journal Posts -->
+    <section aria-label="Journal entries">
+      <div class="section-header">
+        <h2>Journal &amp; Projects</h2>
+        <div class="filter-bar" id="filterBar"></div>
+      </div>
+      <div class="posts-grid" id="postsGrid">
+        <div class="empty-state">Loading posts…</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quote Footer -->
+  <footer>
+    <div class="container">
+      <div class="quote-card">
+        <blockquote>
+          “The private contemplation that journaling provides gives us a place to examine what life really means to us … It receives the mood we’re in and preserves it for us to look at and learn from … Every time we chronicle our thoughts and activities, we are verifying our existence.”
+        </blockquote>
+        <div class="quote-author">
+          <img src="Luci Swindoll.png" alt="Luci Swindoll" />
+          <span>— <a href="https://www.amazon.com/stores/author/B001JSBJ98" target="_blank" rel="noopener noreferrer">Luci Swindoll</a></span>
+        </div>
+      </div>
+      <div class="copyright">
+        &copy; <span id="year"></span> AMIT LIJO's Journal
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded photo">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+
+  <script>
+    const SHEET_ID = '1qi7WkS6jWH3n4HQcKnEa2LDX751pHERhASbF69019iE';
+    const PHOTOS_TAB = 'photos_listing';
+    const POSTS_TAB = 'posts'; // Optional tab you can add for journal posts
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Fetch a Google Sheet tab as an array of objects using the public gviz endpoint
+    async function fetchSheetTab(tabName) {
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(tabName)}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`Failed to fetch tab "${tabName}"`);
+      const text = await res.text();
+      const match = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\);/);
+      if (!match) throw new Error(`Unexpected response for tab "${tabName}"`);
+      const json = JSON.parse(match[1]);
+      if (json.status === 'error') throw new Error(json.errors?.[0]?.message || 'Sheet error');
+
+      const headers = json.table.cols.map(col => (col.label || '').trim());
+      return (json.table.rows || []).map(row => {
+        const obj = {};
+        row.c.forEach((cell, i) => {
+          const key = headers[i] || `col_${i}`;
+          obj[key] = cell ? (cell.f || cell.v || '') : '';
+        });
+        return obj;
+      });
+    }
+
+    // Lightbox helpers
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    function openLightbox(src, alt) {
+      lightboxImg.src = src;
+      lightboxImg.alt = alt || '';
+      lightbox.classList.add('open');
+    }
+    document.getElementById('lightboxClose').addEventListener('click', () => lightbox.classList.remove('open'));
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) lightbox.classList.remove('open');
+    });
+
+    // Carousel logic
+    let currentSlide = 0;
+    let totalSlides = 0;
+    let autoplayTimer = null;
+
+    function updateCarousel() {
+      const track = document.getElementById('carouselTrack');
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
+      document.querySelectorAll('.carousel-dot').forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentSlide);
+      });
+    }
+
+    function goToSlide(index) {
+      currentSlide = (index + totalSlides) % totalSlides;
+      updateCarousel();
+      resetAutoplay();
+    }
+
+    function resetAutoplay() {
+      if (autoplayTimer) clearInterval(autoplayTimer);
+      if (totalSlides > 1) {
+        autoplayTimer = setInterval(() => {
+          currentSlide = (currentSlide + 1) % totalSlides;
+          updateCarousel();
+        }, 5000);
+      }
+    }
+
+    async function loadCarousel() {
+      const status = document.getElementById('carouselStatus');
+      const track = document.getElementById('carouselTrack');
+      const dots = document.getElementById('carouselDots');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+
+      try {
+        const rows = await fetchSheetTab(PHOTOS_TAB);
+        const photos = rows.filter(r =>
+          (r['SRC Embed URL (lh3.googleusercontent)'] || r['SRC View URL (uc?export=view)'])
+        );
+
+        if (!photos.length) {
+          status.textContent = 'No photos found in the photos_listing tab yet.';
+          return;
+        }
+
+        status.remove();
+        totalSlides = photos.length;
+
+        photos.forEach((p, idx) => {
+          const primaryUrl = p['SRC Embed URL (lh3.googleusercontent)'] || p['SRC View URL (uc?export=view)'];
+          const fallbackUrl = p['SRC View URL (uc?export=view)'] || '';
+          const folder = p['Subfolder Name'] || p['Subfolder Path'] || '';
+          const fileName = (p['File Name'] || '').replace(/\.[^/.]+$/, '');
+
+          const slide = document.createElement('div');
+          slide.className = 'carousel-slide';
+
+          const img = document.createElement('img');
+          img.src = primaryUrl;
+          img.alt = fileName || folder || 'Journal photo';
+          img.loading = idx === 0 ? 'eager' : 'lazy';
+          img.onerror = () => {
+            if (fallbackUrl && img.src !== fallbackUrl) img.src = fallbackUrl;
+          };
+
+          slide.addEventListener('click', () => openLightbox(img.src, img.alt));
+
+          const caption = document.createElement('div');
+          caption.className = 'carousel-caption';
+          caption.innerHTML = `
+            <div>
+              ${folder ? `<span class="folder-tag">${escapeHtml(folder)}</span>` : ''}
+              <div class="file-title">${escapeHtml(fileName || 'Untitled Photo')}</div>
+            </div>
+          `;
+
+          slide.appendChild(img);
+          slide.appendChild(caption);
+          track.appendChild(slide);
+
+          const dot = document.createElement('button');
+          dot.className = 'carousel-dot' + (idx === 0 ? ' active' : '');
+          dot.setAttribute('aria-label', `Go to slide ${idx + 1}`);
+          dot.addEventListener('click', () => goToSlide(idx));
+          dots.appendChild(dot);
+        });
+
+        if (totalSlides > 1) {
+          prevBtn.hidden = false;
+          nextBtn.hidden = false;
+          prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+          nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+          resetAutoplay();
+        }
+      } catch (err) {
+        status.textContent = 'Could not load photos. Make sure the Google Sheet is shared as "Anyone with the link can view."';
+        console.error(err);
+      }
+    }
+
+    // Posts logic
+    let allPosts = [];
+    let activeCategory = 'All';
+
+    function renderPosts() {
+      const grid = document.getElementById('postsGrid');
+      const filtered = activeCategory === 'All'
+        ? allPosts
+        : allPosts.filter(p => (p.Category || 'Others') === activeCategory);
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state">No posts in this category yet.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const title = escapeHtml(p.Title || 'Untitled');
+        const category = escapeHtml(p.Category || 'Others');
+        const date = escapeHtml(p.Date || '');
+        const summary = escapeHtml(p.Summary || p.Content || '');
+        const imgUrl = p['Image URL'] || p.Image || '';
+        const link = p.Link || '';
+
+        return `
+          <article class="post-card">
+            ${imgUrl ? `<img src="${escapeHtml(imgUrl)}" alt="${title}" loading="lazy" />` : ''}
+            <div class="post-body">
+              <div class="post-meta">
+                <span class="category-badge">${category}</span>
+                <span>${date}</span>
+              </div>
+              <h3>${title}</h3>
+              <p>${summary}</p>
+              ${link ? `<a class="post-link" href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer">Read more &rarr;</a>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderFilters() {
+      const bar = document.getElementById('filterBar');
+      const categories = ['All', ...new Set(allPosts.map(p => p.Category || 'Others'))];
+      bar.innerHTML = '';
+
+      categories.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = 'filter-btn' + (cat === activeCategory ? ' active' : '');
+        btn.textContent = cat;
+        btn.addEventListener('click', () => {
+          activeCategory = cat;
+          renderFilters();
+          renderPosts();
+        });
+        bar.appendChild(btn);
+      });
+    }
+
+    async function loadPosts() {
+      const grid = document.getElementById('postsGrid');
+      try {
+        const rows = await fetchSheetTab(POSTS_TAB);
+        allPosts = rows.filter(r => r.Title);
+
+        if (!allPosts.length) {
+          grid.innerHTML = `
+            <div class="empty-state">
+              Add rows to your <code>posts</code> tab in Google Sheets to see them appear here automatically.
+            </div>`;
+          return;
+        }
+
+        renderFilters();
+        renderPosts();
+      } catch (err) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            Ready for your journal entries! Create a tab named <code>posts</code> in your Google Sheet with columns:
+            <code>Title</code>, <code>Category</code>, <code>Date</code>, <code>Summary</code>, <code>Image URL</code>, <code>Link</code>.
+          </div>`;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    loadCarousel();
+    loadPosts();
+  </script>
+</body>
+</html>
